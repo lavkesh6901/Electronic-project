@@ -1,0 +1,104 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head">
+    <title>ElectroRepair - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="custom.css">
+
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<!-- Hero Section -->
+<div class="hero-section bg-primary text-white py-5 mb-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Welcome to ElectroRepair</h1>
+        <p class="lead">Your one-stop solution for electronics repair and premium device sales</p>
+        <div class="mt-4">
+            <a th:href="@{/products}" class="btn btn-light btn-lg me-3">Shop Products</a>
+            <a th:href="@{/appointments/book}" class="btn btn-outline-light btn-lg">Book Repair</a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-tools fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Expert Repair Services</h5>
+                    <p class="card-text">Professional repair services for all your electronic devices with certified technicians.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-laptop fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Quality Products</h5>
+                    <p class="card-text">Shop from our wide range of genuine electronics and accessories at competitive prices.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-clock fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Quick Service</h5>
+                    <p class="card-text">Fast and reliable service with quick turnaround times and warranty support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Shop by Category</h2>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card category-card">
+                <div class="card-body text-center">
+                    <h5>Smartphones</h5>
+                    <a th:href="@{/products/category/Smartphones}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card category-card">
+                <div class="card-body text-center">
+                    <h5>Laptops</h5>
+                    <a th:href="@{/products/category/Laptops}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card category-card">
+                <div class="card-body text-center">
+                    <h5>Tablets</h5>
+                    <a th:href="@{/products/category/Tablets}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card category-card">
+                <div class="card-body text-center">
+                    <h5>Accessories</h5>
+                    <a th:href="@{/products/category/Accessories}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

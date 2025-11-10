@@ -1,0 +1,299 @@
+/* bootstrap.css — lightweight custom Bootstrap-style framework
+   Include AFTER style.css, BEFORE custom.css if you want override control.
+*/
+
+/* ------------------------------
+   1. CSS Variables
+   ------------------------------ */
+:root {
+  --bs-blue: #0d6efd;
+  --bs-indigo: #6610f2;
+  --bs-purple: #6f42c1;
+  --bs-pink: #d63384;
+  --bs-red: #dc3545;
+  --bs-orange: #fd7e14;
+  --bs-yellow: #ffc107;
+  --bs-green: #198754;
+  --bs-teal: #20c997;
+  --bs-cyan: #0dcaf0;
+  --bs-white: #fff;
+  --bs-gray: #6c757d;
+  --bs-gray-dark: #343a40;
+  --bs-primary: var(--bs-blue);
+  --bs-secondary: var(--bs-gray);
+  --bs-success: var(--bs-green);
+  --bs-info: var(--bs-cyan);
+  --bs-warning: var(--bs-yellow);
+  --bs-danger: var(--bs-red);
+  --bs-light: #f8f9fa;
+  --bs-dark: #212529;
+
+  --bs-border-radius: 0.375rem;
+  --bs-border-radius-lg: 0.5rem;
+  --bs-border-radius-sm: 0.25rem;
+}
+
+/* ------------------------------
+   2. Container + Grid System
+   ------------------------------ */
+.container,
+.container-fluid {
+  width: 100%;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -0.5rem;
+  margin-left: -0.5rem;
+}
+[class*="col-"] {
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
+  flex: 1 0 0%;
+}
+
+/* Column widths */
+.col-1 { flex: 0 0 auto; width: 8.3333%; }
+.col-2 { flex: 0 0 auto; width: 16.6666%; }
+.col-3 { flex: 0 0 auto; width: 25%; }
+.col-4 { flex: 0 0 auto; width: 33.3333%; }
+.col-5 { flex: 0 0 auto; width: 41.6666%; }
+.col-6 { flex: 0 0 auto; width: 50%; }
+.col-7 { flex: 0 0 auto; width: 58.3333%; }
+.col-8 { flex: 0 0 auto; width: 66.6666%; }
+.col-9 { flex: 0 0 auto; width: 75%; }
+.col-10 { flex: 0 0 auto; width: 83.3333%; }
+.col-11 { flex: 0 0 auto; width: 91.6666%; }
+.col-12 { flex: 0 0 auto; width: 100%; }
+
+/* ------------------------------
+   3. Typography
+   ------------------------------ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+p { margin-top: 0; margin-bottom: 1rem; }
+.lead { font-size: 1.25rem; font-weight: 300; }
+
+/* ------------------------------
+   4. Buttons
+   ------------------------------ */
+.btn {
+  display: inline-block;
+  font-weight: 500;
+  text-align: center;
+  border: 1px solid transparent;
+  padding: 0.475rem 0.95rem;
+  border-radius: var(--bs-border-radius);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+
+/* Variants */
+.btn-primary {
+  color: #fff;
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.btn-secondary {
+  color: #fff;
+  background-color: var(--bs-secondary);
+  border-color: var(--bs-secondary);
+}
+.btn-success {
+  color: #fff;
+  background-color: var(--bs-success);
+  border-color: var(--bs-success);
+}
+.btn-danger {
+  color: #fff;
+  background-color: var(--bs-danger);
+  border-color: var(--bs-danger);
+}
+.btn-warning {
+  color: #000;
+  background-color: var(--bs-warning);
+  border-color: var(--bs-warning);
+}
+.btn-info {
+  color: #000;
+  background-color: var(--bs-info);
+  border-color: var(--bs-info);
+}
+.btn-light {
+  color: #000;
+  background-color: var(--bs-light);
+  border-color: var(--bs-light);
+}
+.btn-dark {
+  color: #fff;
+  background-color: var(--bs-dark);
+  border-color: var(--bs-dark);
+}
+.btn-outline-primary {
+  color: var(--bs-primary);
+  border: 1px solid var(--bs-primary);
+  background: transparent;
+}
+.btn-outline-primary:hover {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+/* Sizes */
+.btn-sm { padding: 0.25rem 0.5rem; font-size: .875rem; }
+.btn-lg { padding: 0.6rem 1.2rem; font-size: 1.1rem; }
+
+/* ------------------------------
+   5. Forms
+   ------------------------------ */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  font-size: 1rem;
+  color: #212529;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: var(--bs-border-radius);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.form-control:focus {
+  border-color: var(--bs-primary);
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.25);
+}
+.form-label { font-weight: 500; margin-bottom: 0.3rem; display: inline-block; }
+
+/* ------------------------------
+   6. Alerts
+   ------------------------------ */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--bs-border-radius);
+  margin-bottom: 1rem;
+}
+.alert-primary { background-color: rgba(13,110,253,0.1); color: #084298; }
+.alert-success { background-color: rgba(25,135,84,0.1); color: #0f5132; }
+.alert-danger  { background-color: rgba(220,53,69,0.1); color: #842029; }
+.alert-warning { background-color: rgba(255,193,7,0.15); color: #664d03; }
+
+/* ------------------------------
+   7. Tables
+   ------------------------------ */
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: #212529;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 0.75rem;
+  border-top: 1px solid #dee2e6;
+}
+.table thead th {
+  border-bottom: 2px solid #dee2e6;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(0,0,0,.02);
+}
+
+/* ------------------------------
+   8. Utility Classes
+   ------------------------------ */
+.text-center { text-align: center !important; }
+.text-end { text-align: right !important; }
+.text-start { text-align: left !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.ms-auto { margin-left: auto !important; }
+.me-auto { margin-right: auto !important; }
+.p-3 { padding: 1rem !important; }
+.d-flex { display: flex !important; }
+.justify-content-center { justify-content: center !important; }
+.align-items-center { align-items: center !important; }
+.flex-column { flex-direction: column !important; }
+
+/* ------------------------------
+   9. Navbar (simple)
+   ------------------------------ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: var(--bs-dark);
+  color: white;
+}
+.navbar-brand { font-weight: 600; color: white; text-decoration: none; }
+.navbar-nav {
+  display: flex;
+  gap: 1rem;
+}
+.navbar-nav a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.navbar-nav a:hover { color: #fff; }
+
+/* ------------------------------
+   10. Cards
+   ------------------------------ */
+.card {
+  border: 1px solid rgba(0,0,0,0.125);
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  background-color: #fff;
+  margin-bottom: 1rem;
+}
+.card-body { padding: 1rem; }
+.card-title { font-weight: 600; margin-bottom: .5rem; }
+.card-text { color: #6c757d; }
+
+/* ------------------------------
+   11. Badges
+   ------------------------------ */
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  border-radius: 0.375rem;
+  color: #fff;
+}
+.bg-primary { background-color: var(--bs-primary) !important; }
+.bg-success { background-color: var(--bs-success) !important; }
+.bg-danger  { background-color: var(--bs-danger) !important; }
+.bg-warning { background-color: var(--bs-warning) !important; color: #000; }
+.bg-info    { background-color: var(--bs-info) !important; color: #000; }
+
+/* ------------------------------
+   12. Footer
+   ------------------------------ */
+.footer {
+  background-color: var(--bs-dark);
+  color: #ccc;
+  text-align: center;
+  padding: 1.2rem 0;
+  font-size: 0.9rem;
+}
+.footer a { color: var(--bs-info); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }

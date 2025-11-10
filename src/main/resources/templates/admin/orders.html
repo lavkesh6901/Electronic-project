@@ -1,0 +1,92 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head">
+    <title>Manage Orders - ElectroRepair</title>
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Manage Orders</h1>
+    <a th:href="@{/admin/dashboard}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+    <span th:text="${success}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<div th:if="${orders != null and !orders.empty}">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total Amount</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}">Order ID</td>
+                <td>
+                    <strong th:text="${order.user.firstName + ' ' + order.user.lastName}">
+                        Customer Name
+                    </strong>
+                    <br>
+                    <small class="text-muted" th:text="${order.user.email}">Email</small>
+                </td>
+                <td>
+                    <div th:each="item : ${order.orderItems}">
+                        <small th:text="${item.product.name + ' x ' + item.quantity}">
+                            Product x Quantity
+                        </small>
+                    </div>
+                </td>
+                <td th:text="'$' + ${order.totalAmount}">Total Amount</td>
+                <td th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy HH:mm')}">
+                    Order Date
+                </td>
+                <td>
+                            <span th:switch="${order.status}" class="badge">
+                                <span th:case="'PENDING'" class="badge bg-warning">Pending</span>
+                                <span th:case="'CONFIRMED'" class="badge bg-success">Confirmed</span>
+                                <span th:case="'SHIPPED'" class="badge bg-info">Shipped</span>
+                                <span th:case="'DELIVERED'" class="badge bg-primary">Delivered</span>
+                                <span th:case="'CANCELLED'" class="badge bg-danger">Cancelled</span>
+                            </span>
+                </td>
+                <td>
+                    <form th:action="@{/admin/orders/{id}/update-status(id=${order.id})}"
+                          method="post" class="d-inline">
+                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="PENDING" th:selected="${order.status == 'PENDING'}">Pending</option>
+                            <option value="CONFIRMED" th:selected="${order.status == 'CONFIRMED'}">Confirmed</option>
+                            <option value="SHIPPED" th:selected="${order.status == 'SHIPPED'}">Shipped</option>
+                            <option value="DELIVERED" th:selected="${order.status == 'DELIVERED'}">Delivered</option>
+                            <option value="CANCELLED" th:selected="${order.status == 'CANCELLED'}">Cancelled</option>
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:if="${orders == null or orders.empty}" class="text-center py-5">
+    <div class="empty-state">
+        <i class="fas fa-shopping-bag fa-4x text-muted mb-3"></i>
+        <h3>No Orders Found</h3>
+        <p class="text-muted">No orders have been placed yet.</p>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
